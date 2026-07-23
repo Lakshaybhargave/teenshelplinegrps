@@ -7,9 +7,9 @@ const nav = [
   { to: "/resources", label: "Resources" },
   { to: "/community", label: "Community" },
   { to: "/counselors", label: "Counselors" },
-  { to: "/assessment", label: "Assess" },
+  { to: "/parents", label: "Parents" },
+  { to: "/schools", label: "Schools" },
   { to: "/journal", label: "Journal" },
-  { to: "/marketplace", label: "Shop" },
   { to: "/events", label: "Events" },
 ];
 
@@ -89,7 +89,15 @@ export function SiteHeader() {
       {open && (
         <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="container-editorial py-4 grid gap-1">
-            {nav.concat([{ to: "/crisis", label: "Crisis support" }, { to: "/dashboard", label: "Dashboard" }]).map((n) => (
+            {nav.concat([
+              { to: "/assessment", label: "Self assessment" },
+              { to: "/marketplace", label: "Marketplace" },
+              { to: "/volunteer", label: "Volunteer" },
+              { to: "/crisis", label: "Crisis support" },
+              { to: "/dashboard", label: "Dashboard" },
+              { to: "/profile", label: "Profile" },
+              { to: "/settings", label: "Settings" },
+            ]).map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
@@ -130,8 +138,8 @@ export function SiteFooter() {
       title: "For",
       links: [
         ["Teenagers", "/community"],
-        ["Parents", "/about"],
-        ["Schools", "/about"],
+        ["Parents hub", "/parents"],
+        ["Schools", "/schools"],
         ["Counselors", "/counselors"],
       ],
     },
@@ -140,8 +148,8 @@ export function SiteFooter() {
       links: [
         ["Marketplace", "/marketplace"],
         ["Events", "/events"],
-        ["Dashboard", "/dashboard"],
-        ["Contact", "/about"],
+        ["Volunteer", "/volunteer"],
+        ["Assessment", "/assessment"],
       ],
     },
   ];

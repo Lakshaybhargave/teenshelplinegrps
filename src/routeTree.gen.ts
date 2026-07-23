@@ -9,7 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VolunteerRouteImport } from './routes/volunteer'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SchoolsRouteImport } from './routes/schools'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as EventsRouteImport } from './routes/events'
@@ -18,12 +23,38 @@ import { Route as CrisisRouteImport } from './routes/crisis'
 import { Route as CounselorsRouteImport } from './routes/counselors'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as AssessmentRouteImport } from './routes/assessment'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VolunteerRoute = VolunteerRouteImport.update({
+  id: '/volunteer',
+  path: '/volunteer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolsRoute = SchoolsRouteImport.update({
+  id: '/schools',
+  path: '/schools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
@@ -66,6 +97,11 @@ const AssessmentRoute = AssessmentRouteImport.update({
   path: '/assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -80,6 +116,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/assessment': typeof AssessmentRoute
   '/community': typeof CommunityRoute
   '/counselors': typeof CounselorsRoute
@@ -88,11 +125,17 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
+  '/profile': typeof ProfileRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
+  '/settings': typeof SettingsRoute
+  '/volunteer': typeof VolunteerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/assessment': typeof AssessmentRoute
   '/community': typeof CommunityRoute
   '/counselors': typeof CounselorsRoute
@@ -101,12 +144,18 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
+  '/profile': typeof ProfileRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
+  '/settings': typeof SettingsRoute
+  '/volunteer': typeof VolunteerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/assessment': typeof AssessmentRoute
   '/community': typeof CommunityRoute
   '/counselors': typeof CounselorsRoute
@@ -115,13 +164,19 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
+  '/profile': typeof ProfileRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
+  '/settings': typeof SettingsRoute
+  '/volunteer': typeof VolunteerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/assessment'
     | '/community'
     | '/counselors'
@@ -130,11 +185,17 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
+    | '/profile'
     | '/resources'
+    | '/schools'
+    | '/settings'
+    | '/volunteer'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/assessment'
     | '/community'
     | '/counselors'
@@ -143,11 +204,17 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
+    | '/profile'
     | '/resources'
+    | '/schools'
+    | '/settings'
+    | '/volunteer'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/assessment'
     | '/community'
     | '/counselors'
@@ -156,12 +223,18 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
+    | '/profile'
     | '/resources'
+    | '/schools'
+    | '/settings'
+    | '/volunteer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   AssessmentRoute: typeof AssessmentRoute
   CommunityRoute: typeof CommunityRoute
   CounselorsRoute: typeof CounselorsRoute
@@ -170,16 +243,56 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   JournalRoute: typeof JournalRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  ParentsRoute: typeof ParentsRoute
+  ProfileRoute: typeof ProfileRoute
   ResourcesRoute: typeof ResourcesRoute
+  SchoolsRoute: typeof SchoolsRoute
+  SettingsRoute: typeof SettingsRoute
+  VolunteerRoute: typeof VolunteerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/volunteer': {
+      id: '/volunteer'
+      path: '/volunteer'
+      fullPath: '/volunteer'
+      preLoaderRoute: typeof VolunteerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schools': {
+      id: '/schools'
+      path: '/schools'
+      fullPath: '/schools'
+      preLoaderRoute: typeof SchoolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketplace': {
@@ -238,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -258,6 +378,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   AssessmentRoute: AssessmentRoute,
   CommunityRoute: CommunityRoute,
   CounselorsRoute: CounselorsRoute,
@@ -266,7 +387,12 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   JournalRoute: JournalRoute,
   MarketplaceRoute: MarketplaceRoute,
+  ParentsRoute: ParentsRoute,
+  ProfileRoute: ProfileRoute,
   ResourcesRoute: ResourcesRoute,
+  SchoolsRoute: SchoolsRoute,
+  SettingsRoute: SettingsRoute,
+  VolunteerRoute: VolunteerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
