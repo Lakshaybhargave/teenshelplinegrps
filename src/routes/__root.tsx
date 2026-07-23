@@ -115,11 +115,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const bare = path === "/dashboard" || path === "/crisis";
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {!bare && <SiteHeader />}
       <Outlet />
+      {!bare && <SiteFooter />}
     </QueryClientProvider>
   );
 }
