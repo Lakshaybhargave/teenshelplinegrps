@@ -27,16 +27,11 @@ function Schools() {
       />
 
       <section className="container-editorial py-16 grid gap-8 md:grid-cols-3">
-        {[
-          { n: "240+", l: "partner schools across India" },
-          { n: "1,800", l: "teachers trained in first-aid mental health" },
-          { n: "94%", l: "students report DISHA feels safe" },
-        ].map(([]) => null) as any}
-        {[
+        {([
           ["240+", "partner schools across India"],
           ["1,800", "teachers trained in first-aid mental health"],
           ["94%", "students report DISHA feels safe"],
-        ].map(([n, l]) => (
+        ] as const).map(([n, l]) => (
           <div key={l} className="rounded-3xl bg-[color:var(--butter)]/50 p-8">
             <div className="font-display text-6xl">{n}</div>
             <div className="mt-2 text-sm text-muted-foreground">{l}</div>

@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SchoolsRouteImport } from './routes/schools'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
@@ -22,6 +23,11 @@ import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SchoolsRoute = SchoolsRouteImport.update({
+  id: '/schools',
+  path: '/schools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRoute
   '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceRoute
   '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRoute
   '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
+  '/schools': typeof SchoolsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/parents'
     | '/resources'
+    | '/schools'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/parents'
     | '/resources'
+    | '/schools'
   id:
     | '__root__'
     | '/'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/parents'
     | '/resources'
+    | '/schools'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,10 +196,18 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRoute
   ParentsRoute: typeof ParentsRoute
   ResourcesRoute: typeof ResourcesRoute
+  SchoolsRoute: typeof SchoolsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/schools': {
+      id: '/schools'
+      path: '/schools'
+      fullPath: '/schools'
+      preLoaderRoute: typeof SchoolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -288,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRoute,
   ParentsRoute: ParentsRoute,
   ResourcesRoute: ResourcesRoute,
+  SchoolsRoute: SchoolsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
