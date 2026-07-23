@@ -7,9 +7,9 @@ const nav = [
   { to: "/resources", label: "Resources" },
   { to: "/community", label: "Community" },
   { to: "/counselors", label: "Counselors" },
-  { to: "/assessment", label: "Assess" },
+  { to: "/parents", label: "Parents" },
+  { to: "/schools", label: "Schools" },
   { to: "/journal", label: "Journal" },
-  { to: "/marketplace", label: "Shop" },
   { to: "/events", label: "Events" },
 ];
 
@@ -130,8 +130,8 @@ export function SiteFooter() {
       title: "For",
       links: [
         ["Teenagers", "/community"],
-        ["Parents", "/about"],
-        ["Schools", "/about"],
+        ["Parents hub", "/parents"],
+        ["Schools", "/schools"],
         ["Counselors", "/counselors"],
       ],
     },
@@ -140,8 +140,8 @@ export function SiteFooter() {
       links: [
         ["Marketplace", "/marketplace"],
         ["Events", "/events"],
-        ["Dashboard", "/dashboard"],
-        ["Contact", "/about"],
+        ["Volunteer", "/volunteer"],
+        ["Assessment", "/assessment"],
       ],
     },
   ];
