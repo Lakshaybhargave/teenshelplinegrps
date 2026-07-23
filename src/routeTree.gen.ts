@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as EventsRouteImport } from './routes/events'
@@ -24,6 +25,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
 }
 export interface FileRoutesById {
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/journal': typeof JournalRoute
   '/marketplace': typeof MarketplaceRoute
+  '/parents': typeof ParentsRoute
   '/resources': typeof ResourcesRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
     | '/resources'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
     | '/resources'
   id:
     | '__root__'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/journal'
     | '/marketplace'
+    | '/parents'
     | '/resources'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   JournalRoute: typeof JournalRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  ParentsRoute: typeof ParentsRoute
   ResourcesRoute: typeof ResourcesRoute
 }
 
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketplace': {
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   JournalRoute: JournalRoute,
   MarketplaceRoute: MarketplaceRoute,
+  ParentsRoute: ParentsRoute,
   ResourcesRoute: ResourcesRoute,
 }
 export const routeTree = rootRouteImport
