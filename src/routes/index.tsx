@@ -65,7 +65,6 @@ const stories = [
   { name: "Rahul, 16", quote: "I stopped feeling like the only one carrying this weight.", img: U("photo-1522075469751-3a6694fb2f61", 500) },
 ];
 
-export default function Home() {}
 function Home() {
   return (
     <main>
