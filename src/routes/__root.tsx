@@ -118,7 +118,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const bare = path === "/dashboard" || path === "/crisis";
+  const bare = ["/dashboard", "/crisis", "/profile", "/settings", "/admin"].includes(path);
 
   return (
     <QueryClientProvider client={queryClient}>

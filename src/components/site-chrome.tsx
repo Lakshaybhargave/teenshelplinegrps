@@ -89,7 +89,15 @@ export function SiteHeader() {
       {open && (
         <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="container-editorial py-4 grid gap-1">
-            {nav.concat([{ to: "/crisis", label: "Crisis support" }, { to: "/dashboard", label: "Dashboard" }]).map((n) => (
+            {nav.concat([
+              { to: "/assessment", label: "Self assessment" },
+              { to: "/marketplace", label: "Marketplace" },
+              { to: "/volunteer", label: "Volunteer" },
+              { to: "/crisis", label: "Crisis support" },
+              { to: "/dashboard", label: "Dashboard" },
+              { to: "/profile", label: "Profile" },
+              { to: "/settings", label: "Settings" },
+            ]).map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
